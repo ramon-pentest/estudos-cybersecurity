@@ -5,9 +5,10 @@
 Um servidor é um host que executa software capaz de
 fornecer informações ou serviços para outros hosts.
 
+```text
 Meu PC → solicita algo → Servidor
 Meu PC ← recebe página ← Servidor
-
+```
 
 O PC é o **cliente** porque está solicitando.
 O outro computador é o **servidor** porque está
@@ -24,9 +25,10 @@ simultaneamente (e-mail, web, arquivos, etc.).
 O navegador tem o nome `www.learnip.com`, mas a rede
 precisa trabalhar com endereços IP.
 
+```text
 Cliente → "Qual é o IP de www.learnip.com?" → DNS
 DNS → "172.16.10.50" → Cliente
-
+```
 
 O cliente agora sabe que `www.learnip.com` é o IP
 `172.16.10.50`. Isso é necessário porque os dispositivos
@@ -37,9 +39,10 @@ não nomes de domínio.
 O cliente sabe o IP do servidor. Para estabelecer a
 comunicação precisa do TCP na porta 80:
 
+```text
 Cliente: 192.168.10.15:5507
 Servidor: 172.16.10.50:80
-
+```
 
 Isso é um socket. Quando o servidor responde, olha
 o IP e a porta de destino e sabe que deve entregar
@@ -47,6 +50,7 @@ ao serviço web que está escutando naquela porta.
 
 **Visão completa:**
 
+```text
 Você digita: www.cisco.com
 ↓
 DNS → "Qual é o IP?"
@@ -64,7 +68,7 @@ HTML (código da página)
 NAVEGADOR interpreta o HTML
 ↓
 PÁGINA WEB visível
-
+```
 
 ## Hierarquia URI, URL e URN
 
@@ -75,13 +79,14 @@ recurso — é o conceito mais amplo.
 **URL (Uniform Resource Locator)**
 Identifica onde o recurso está localizado na rede:
 
+```text
 https://www.example.com/author/book.html#page155
 
-https:// → esquema/protocolo
-www.example.com → host
+https://          → esquema/protocolo
+www.example.com   → host
 /author/book.html → caminho/recurso
-#page155 → fragmento (parte específica do recurso)
-
+#page155          → fragmento (parte específica do recurso)
+```
 
 **URN (Uniform Resource Name)**
 Identifica o recurso dentro de um namespace, sem
@@ -109,9 +114,10 @@ navegador interpreta para construir a página visual.
 O navegador interpreta esse código e apresenta
 visualmente para o usuário.
 
+```text
 HTTP → como a informação é transferida
 HTML → a informação/código que descreve a página
-
+```
 
 O servidor não envia a página visual — envia o
 código. O navegador recebe esse código e o interpreta.
@@ -124,9 +130,10 @@ O HTTP não é seguro — as informações transmitidas
 podem ser interceptadas porque o HTTP tradicional
 não fornece proteção criptográfica.
 
+```text
 HTTP → Porta 80 → não criptografado
 HTTPS → Porta 443 → criptografado
-
+```
 
 ## FTP — File Transfer Protocol
 
@@ -138,16 +145,18 @@ transferir e gerenciar arquivos:
 - Excluir arquivos
 - Renomear arquivos
 
+```text
 Cliente FTP (ex: FileZilla)
 ↓ FTP
 Servidor FTP
-
+```
 
 ### O FTP usa duas conexões separadas
 
+```text
 Porta 21 → Controle (comandos: deletar, renomear, pedir arquivo)
 Porta 20 → Dados (o arquivo em si: relatorio.pdf, imagem.jpg)
-
+```
 
 O motivo de existir duas conexões é separar os
 comandos que controlam a sessão dos dados que estão
@@ -155,9 +164,10 @@ sendo transferidos.
 
 Exemplo de download do `relatorio.pdf`:
 
+```text
 Cliente → TCP/21 → Servidor: "Quero baixar relatorio.pdf"
 Cliente ← TCP/20 ← Servidor: [relatorio.pdf]
-
+```
 
 ## Tabela de serviços e protocolos
 

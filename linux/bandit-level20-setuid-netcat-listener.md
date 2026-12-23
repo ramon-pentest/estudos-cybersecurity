@@ -2,12 +2,17 @@
 
 ## bandit20-do — comando setuid
 
-`./bandit20-do` é um bit setuid — basicamente um
-comando configurado pelo root onde, ao executar aquele
-comando específico, eu passo a "ser" um usuário
-específico e posso ler as informações dele, já que
-tecnicamente sou ele durante a execução. Mas eu não
-continuo sendo ele depois que o comando termina.
+`./bandit20-do` é um executável com o bit **setuid** ativo.
+Isso significa que ele roda com os privilégios do **dono do
+arquivo**, e não com os de quem o executou. Aqui o dono é o
+`bandit20`, então, durante aquele comando, eu consigo ler o
+que só o bandit20 pode ler. Quando o comando termina, volto
+a ter só as minhas permissões.
+
+Se o dono fosse o `root`, o programa rodaria como root — por
+isso procurar binários setuid é um passo comum na escalada de
+privilégio em Linux. No `ls -l`, o bit aparece como um `s` no
+lugar do `x` do dono: `-rwsr-x---`.
 
 ```bash
 ./bandit20-do cat /etc/bandit_pass/bandit20

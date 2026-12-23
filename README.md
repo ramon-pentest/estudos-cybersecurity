@@ -1,27 +1,44 @@
 # Estudos em Cybersecurity
 
-Repositório onde documento tudo que estou aprendendo
-em cybersecurity com foco em pentest e segurança ofensiva.
+Registro dos meus estudos em segurança ofensiva, com foco em **pentest web e AppSec**.
+São anotações escritas com as minhas palavras, a partir de cursos e laboratórios.
 
-## O que estou estudando
+## Por onde começar
 
-- Redes de computadores
-- Linux - (Praticando no OverTheWire Bandit e Mx linux)
-- Python básico
-- Fundamentos de segurança
-- TryHackMe - (Computadores, sistemas operacionais e salas práticas)
-- Introduction to CyberSecurity - (Metodologia, ataques, malwares)
-- CC ISC2 - Princípios de Segurança, Conceitos de Controles de Acesso...
+- [Nmap e reconhecimento](linux/bandit-level16-19-nmap-reconhecimento.md): portas, serviços e investigação de TLS, a partir do OverTheWire Bandit
+- [Setuid e Netcat](linux/bandit-level20-setuid-netcat-listener.md): como um binário roda com os privilégios do dono do arquivo
+- [Como a web funciona](tryhackme/presecurity-how-the-web-works.md): DNS, HTTP, cookies e as primeiras falhas web
+- [TCP, UDP, portas e sockets](redes/modulo14-tcp-udp-portas-socket.md): a base para entender um port scan
 
-## Objetivo
+## Em que ponto estou
 
-Me tornar pentester com especialização em AppSec.
+**Começando agora**
+- Segurança web: HTTP, Burp Suite e laboratórios da PortSwigger Academy
+- JavaScript, com foco em ler e entender código de aplicações web
+
+**Concluído**
+- Fundamentos de redes (Cisco Networking Academy)
+- Introduction to Cybersecurity (Cisco)
+- Pre-Security (TryHackMe)
+- Curso preparatório do CC (ISC2), sem a prova de certificação
+- Fundamentos de Python
+
+**Próximos passos**
+- Port scanner próprio em JavaScript
+- Write-ups de laboratórios, com impacto e correção
+- Trilha Jr Penetration Tester (TryHackMe)
 
 ## Organização
 
-- **/redes**  → Anotações sobre redes e protocolos
-- **/linux**  → Comandos e prática no Bandit 
-- **/python** → Fundamentos e scripts voltados para pentest
-- **/TryHackMe** → Pre-Security 
-- **/Cisco** → Fundamentos Cybersecurity
-- **/CC Isc2** → CIA e Conceitos Fundamentais
+| Pasta | Conteúdo |
+|-------|----------|
+| [redes](redes) | Protocolos, endereçamento, roteamento e diagnóstico |
+| [linux](linux) | Comandos e resolução do OverTheWire Bandit |
+| [tryhackme](tryhackme) | Trilha Pre-Security |
+| [cisco](cisco) | Ataques, defesas, firewalls, IDS/IPS e ética |
+| [isc2-cc](isc2-cc) | Princípios de segurança, risco e controle de acesso |
+| [python](python) | Fundamentos e exercícios |
+
+## Ética
+
+As técnicas anotadas aqui são para uso em laboratórios, em máquinas próprias ou com autorização do dono do sistema.
