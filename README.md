@@ -24,7 +24,7 @@ São anotações escritas com as minhas palavras, a partir de cursos e laborató
 - Fundamentos de Python
 
 **Próximos passos**
-- Port scanner próprio em JavaScript
+- Mini-SAST em JavaScript: analisador que aponta trechos perigosos no código, com CWE e sugestão de correção
 - Write-ups de laboratórios, com impacto e correção
 - Trilha Jr Penetration Tester (TryHackMe)
 
