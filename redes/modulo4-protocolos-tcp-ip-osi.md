@@ -22,24 +22,21 @@ esperar, e quando considerar que algo falhou.
 
 Exemplo de fluxo coordenado:
 
-```text
 A envia → B recebe → B responde → A continua
-```
+
 
 Exemplo quando não há resposta:
 
-```text
 A envia → B não responde → A espera → A tenta de novo
-```
+
 
 ### 4. Codificação
 A mensagem precisa ser convertida em bits para viajar
 pelo meio físico:
 
-```text
 Mensagem → codificação → bits/sinais → rede →
 bits/sinais → decodificação → mensagem
-```
+
 
 Cada meio físico representa os bits de um jeito:
 - Cabo de cobre → sinais elétricos
@@ -61,10 +58,9 @@ informações de controle vão sendo adicionadas.
 Algumas comunicações exigem confirmação de recebimento,
 outras não:
 
-```text
 Com confirmação: A pergunta "recebeu?" → B responde "sim"
 Sem confirmação: A envia → termina, sem resposta de B
-```
+
 
 ## DHCP — endereçamento automático
 
@@ -85,9 +81,8 @@ Quando digito `www.example.com`, o computador não pode
 usar esse nome diretamente como destino — precisa
 descobrir o IP correspondente através do DNS:
 
-```text
 www.example.com → DNS → 203.0.113.x
-```
+
 
 DNS resolve nomes para endereços IP.
 
@@ -100,10 +95,9 @@ mas sem garantia de que vai chegar.
 **TCP** garante confiabilidade — detecta se algum pacote
 não chegou e trabalha para retransmitir.
 
-```text
 IP → leva os pacotes ao destino
 TCP → garante que a comunicação seja confiável
-```
+
 
 ## Padrões e organizações da internet
 
@@ -113,9 +107,8 @@ conversar porque seguem os mesmos padrões e protocolos.
 
 Organizações responsáveis por esses padrões:
 
-```text
 IEEE, IETF, IANA, ICANN, ITU, TIA
-```
+
 
 **RFC (Request for Comments)** — documentos que
 formalizam padrões, especificações e propostas
@@ -123,9 +116,8 @@ relacionadas à internet.
 
 ## A pilha de protocolos
 
-```text
 Ethernet → IP → TCP → HTTP
-```
+
 
 - **Ethernet** → cuida da comunicação dentro da rede local
 - **IP** → endereça o pacote e leva da origem ao destino
@@ -154,16 +146,15 @@ ligado à suíte de protocolos TCP/IP usada na prática.
 
 Comparação entre os dois modelos:
 
-```text
-OSI                    TCP/IP
-7 Aplicação     ┐
-6 Apresentação  ┼──→  Aplicação (HTTP)
-5 Sessão        ┘
-4 Transporte    ───→  Transporte (TCP)
-3 Rede          ───→  Internet (IP)
-2 Enlace        ┐
-1 Física        ┴──→  Acesso à Rede (Ethernet/Wi-Fi)
-```
+OSI TCP/IP
+7 Aplicação ┐
+6 Apresentação ┼──→ Aplicação (HTTP)
+5 Sessão ┘
+4 Transporte ──→ Transporte (TCP)
+3 Rede ──→ Internet (IP)
+2 Enlace ┐
+1 Física ┴──→ Acesso à Rede (Ethernet/Wi-Fi)
+
 
 ## Tipos de mídia física
 

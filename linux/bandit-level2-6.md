@@ -1,6 +1,6 @@
-# Bandit — Level 0 ao 6: Primeiros Comandos e Find
+# Bandit — Level 0 para Level 1
 
-## Level 0 — O que era pra fazer
+## O que era pra fazer
 
 Conectar no servidor do Bandit via SSH e encontrar
 a senha armazenada num arquivo chamado `readme`
@@ -45,7 +45,6 @@ Usei `cat readme` para ler o conteúdo e a senha estava lá.
 - `[comando] --help` → explicação resumida
 - `apropos [palavra]` → acha comandos relacionados ao tema
 - `compgen -c` → lista todos os comandos do sistema
-
 ## Encontrando arquivos ocultos
 
 O `find` consegue encontrar arquivos ocultos — o `ls`
@@ -54,30 +53,22 @@ começa com `.` é considerado oculto.
 
 ## Navegação rápida
 
-`cd -` volta para a pasta em que você estava antes, e `cd ~`
-(ou só `cd`) volta para a pasta pessoal.
-
-`/tmp` não é um atalho: é a pasta de arquivos temporários do
-sistema. No Bandit ela é útil porque qualquer usuário pode
-criar arquivos ali.
+`/tmp` funciona como um atalho — parecido com um botão
+de "voltar" para uma pasta específica do sistema.
 
 ## O curinga `*`
 
 O `*` representa "todos os arquivos da pasta atual".
+file -- * → mostra o tipo de todos os arquivos da pasta
+du -- * → mostra o tamanho de todos os arquivos da pasta
 
-```bash
-file -- *   # mostra o tipo de todos os arquivos da pasta
-du -- *     # mostra o tamanho de todos os arquivos da pasta
-```
 
 ## Find com filtros específicos
 
 O `find` pode buscar por características exatas do
 arquivo, combinando várias condições:
 
-```bash
 find -type f -size 1033c ! -executable
-```
 
 - `-type f` → procura por arquivos (não pastas)
 - `-size 1033c` → tamanho exato de 1033 bytes (o `c`

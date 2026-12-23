@@ -29,10 +29,9 @@ MAC do gateway (roteador).
 
 O resultado fica assim:
 
-```text
 IP Destino: o IP externo que o PC quer acessar (ex: 8.8.8.8)
 MAC Destino: MAC do gateway local (roteador), descoberto via ARP
-```
+
 
 O roteador recebe o quadro, vê que o destino é externo
 e encaminha para a internet.
@@ -43,10 +42,9 @@ O NAT traduz endereços IP privados em endereços IP
 públicos quando o tráfego sai para a internet, e faz
 a tradução inversa quando a resposta retorna.
 
-```text
 IP privado → NAT → IP público → Internet
 Internet → NAT → IP privado → dispositivo interno
-```
+
 
 ## Por que existem diferentes faixas de rede privada
 
@@ -58,10 +56,9 @@ justamente para isso:
 A mais comum em redes domésticas e pequenas.
 Com /24, sobram 8 bits para hosts:
 
-```text
 2⁸ = 256 endereços
 254 disponíveis para hosts (descontando rede e broadcast)
-```
+
 
 **172.16.0.0/12**
 Faixa privada maior — adequada para organizações

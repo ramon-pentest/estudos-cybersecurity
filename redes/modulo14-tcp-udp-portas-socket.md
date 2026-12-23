@@ -29,10 +29,9 @@ DNS       → Porta 53
 E-mail    → Porta 25/110
 ```
 
-```text
 IP = identifica o dispositivo
 Porta = identifica a aplicação/serviço naquele dispositivo
-```
+
 
 TCP e UDP trabalham nessa camada de transporte usando
 números de porta para fazer essa diferenciação.
@@ -44,10 +43,9 @@ como uma única unidade, a camada de transporte os
 divide em unidades menores. No caso do TCP, essas
 unidades são chamadas de **segmentos**.
 
-```text
 Dados grandes → Camada de Transporte →
 [Segmento 1] [Segmento 2] [Segmento 3] [Segmento 4] → Rede
-```
+
 
 Cada segmento recebe informações de transporte:
 - Porta de origem
@@ -58,13 +56,12 @@ Cada segmento recebe informações de transporte:
 Exemplo: o PC usa a porta de origem `5105` e quer
 acessar o DNS na porta `53`:
 
-```text
 IP: 192.168.1.10
 Porta: 5105
 ↓
 DNS Server
 Porta: 53
-```
+
 
 As portas permitem identificar a comunicação entre
 aplicações e serviços.
@@ -73,13 +70,12 @@ aplicações e serviços.
 
 **UDP — sem garantia de entrega:**
 
-```text
 Pacote 1 → chegou
 Pacote 2 → chegou
 Pacote 3 → perdeu
 Pacote 4 → chegou
 Pacote 5 → chegou
-```
+
 
 O UDP não tenta recuperar o pacote 3. Em uma ligação
 de voz em tempo real, por exemplo, se um pequeno
@@ -94,28 +90,23 @@ um pacote e manter o fluxo.
 
 **TCP — com confirmação de recebimento:**
 
-```text
-Pacote enviado → ACK recebido → segue em frente
-Pacote enviado → ACK não chega no tempo esperado → retransmite
-```
+Pacote enviado → ACK (recebi)
+Pacote enviado → ACK (não recebi) → retransmite
+
 
 O TCP usa o **ACK (acknowledgment/reconhecimento)**
-para confirmar o que chegou. Não existe um "ACK de não
-recebi": quem envia percebe a perda porque o ACK não
-chega a tempo ou porque chegam vários ACKs repetidos.
-O UDP não faz esse controle.
+para confirmar cada entrega. O UDP não faz isso.
 
 ## Overhead
 
 Overhead é o custo adicional necessário para controlar
 a comunicação. No TCP:
 
-```text
 A → Dados
 B → ACK
 C → Dados
 D → ACK
-```
+
 
 Isso adiciona tráfego e processamento. O UDP é mais
 simples justamente porque não carrega esse conjunto
@@ -142,10 +133,9 @@ fossem perdidos, não dá pra simplesmente ignorar.
 Imagine que três segmentos foram enviados mas chegam
 fora de ordem:
 
-```text
 Enviado: Segmento 1 → Segmento 2 → Segmento 3
 Chegou: Segmento 2 → Segmento 1 → Segmento 3
-```
+
 
 Os números de sequência permitem que o destino saiba
 a ordem correta e reorganize os dados antes de
@@ -158,17 +148,15 @@ individualmente — isso seria muito lento. Em vez
 disso, ele pode enviar vários segmentos antes de
 receber uma confirmação:
 
-```text
 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → ACK
-```
+
 
 O tamanho da janela (window) se adapta à qualidade
 da rede:
 
-```text
 Rede confiável → [1 2 3 4 5 6 7 8 9 10...]
 Rede problemática → [1 2 3] → aguarda ACK
-```
+
 
 Assim o TCP reduz a quantidade enviada de uma vez
 quando a conexão está ruim, evitando que muitos
@@ -176,29 +164,26 @@ segmentos sejam perdidos ao mesmo tempo.
 
 ## Portas — analogia do prédio
 
-```text
 IP = endereço do prédio
 Porta = sala específica dentro do prédio
-```
+
 
 Exemplo:
 
-```text
 192.168.1.7:80 → host 192.168.1.7, serviço na porta 80 (HTTP)
 192.168.1.7:21 → mesmo host, mas serviço na porta 21 (FTP)
-```
+
 
 ## Portas de origem e destino numa comunicação
 
-```text
 Comunicação Web:
-  Origem:  192.168.1.5:1099
-  Destino: 192.168.1.7:80
+Origem: 192.168.1.5:1099
+Destino: 192.168.1.7:80
 
 Comunicação FTP (simultânea):
-  Origem:  192.168.1.5:1305
-  Destino: 192.168.1.7:21
-```
+Origem: 192.168.1.5:1305
+Destino: 192.168.1.7:21
+
 
 O PC usa porta de origem aleatória porque podem
 acontecer várias comunicações ao mesmo tempo. Assim
@@ -206,10 +191,9 @@ o computador consegue diferenciar cada uma delas.
 
 Quando o servidor responde, ele inverte as portas:
 
-```text
 Origem: 192.168.1.7:80
 Destino: 192.168.1.5:1099
-```
+
 
 Isso garante que a resposta seja entregue à aplicação
 correta no cliente.
@@ -218,10 +202,9 @@ correta no cliente.
 
 O **socket** é a combinação de IP + Porta:
 
-```text
 Socket cliente: 192.168.1.5:1099
 Socket servidor: 192.168.1.7:80
-```
+
 
 Ambos juntos formam um **par de sockets** que identifica
 aquela comunicação específica de forma única.
@@ -244,11 +227,10 @@ aquela comunicação específica de forma única.
 
 ## Faixas de portas
 
-```text
 0 – 1023 → portas conhecidas (serviços padrão)
 1024 – 49151 → portas registradas (aplicações específicas)
 49152 – 65535 → portas privadas/dinâmicas (usadas como origem)
-```
+
 
 A porta de origem aleatória (como a 1099 dos exemplos)
 funciona como um identificador de retorno — ela diz
@@ -258,10 +240,9 @@ ao servidor para onde mandar a resposta.
 
 Permite visualizar as conexões TCP ativas no computador:
 
-```text
-Proto  Local Address         Foreign Address
-TCP    192.168.1.124:3158    207.138.126.152:http
-```
+Proto Local Address Foreign Address
+TCP 192.168.1.124:3158 207.138.126.152:http
+
 
 - **Local Address** → IP do PC local + porta local
 - **Foreign Address** → IP remoto + porta remota

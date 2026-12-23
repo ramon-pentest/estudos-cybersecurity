@@ -2,8 +2,8 @@
 
 ## Largura de banda, throughput e latência
 
-**Largura de banda** é a capacidade máxima do canal.
-Medida em:
+**Largura de banda** é a capacidade máxima do canal —
+. Medida em:
 - Kbps — milhares de bits por segundo
 - Mbps — milhões de bits por segundo
 - Gbps — bilhões de bits por segundo
@@ -57,20 +57,14 @@ Forma simples de lembrar:
 - Roteador = fora de casa
 
 ## Caminho de um dado até o YouTube
-
-```text
 Notebook → Wi-Fi → Roteador → Provedor →
 Internet → Servidor do YouTube
-```
 
 Em detalhes com infraestrutura física:
 
-```text
 PC → Wi-Fi → Roteador → Fibra óptica →
 Provedor → Cabos submarinos → Outro país →
 Servidor do YouTube
-```
-
 ## ISP e Backbone
 
 **ISP** é a empresa que vende acesso à internet.
@@ -98,10 +92,7 @@ dos cabos passando pelo fundo do oceano.
 **Roteador** distribui a conexão para os dispositivos.
 
 Caminho completo:
-
-```text
 ISP → MODEM → Roteador → PC
-```
 
 Nunca conectar o cabo do MODEM direto no PC —
 ficaria sem proteção de firewall e roteador,

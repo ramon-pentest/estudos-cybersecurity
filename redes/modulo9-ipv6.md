@@ -40,20 +40,18 @@ existem três mecanismos principais para isso:
 Um dispositivo possui IPv4 e IPv6 ao mesmo tempo e
 sabe trabalhar com ambos:
 
-```text
 IPv4: 192.168.1.10
 IPv6: 2001:db8::10
-```
+
 
 ### 2. Tunelamento
 
 O IPv6 viaja através de uma infraestrutura IPv4.
 O pacote IPv6 é encapsulado dentro de um pacote IPv4:
 
-```text
 [ Cabeçalho IPv4 ]
 [ Pacote IPv6 ]
-```
+
 
 A rede IPv4 intermediária transporta o pacote olhando
 apenas para o cabeçalho IPv4 externo. No destino, o
@@ -64,18 +62,16 @@ continua seu caminho normalmente.
 
 Funciona como uma tradução entre os dois protocolos:
 
-```text
 Rede IPv6 → NAT64 → Rede IPv4
-```
+
 
 ## Estrutura do endereço IPv6
 
 O IPv6 usa 128 bits divididos em **oito hextetos**
 em formato hexadecimal, separados por dois pontos:
 
-```text
 2001:0db8:0000:0000:0000:0000:0000:0010
-```
+
 
 ### Regras de compressão
 
@@ -84,18 +80,16 @@ compressão:
 
 **1. Remover zeros à esquerda dentro de cada hexteto:**
 
-```text
 0db8 → db8
 0000 → 0
-```
+
 
 **2. Substituir sequências contínuas de hextetos
 zerados por `::`**
 
-```text
 2001:db8:0:0:0:0:0:10
 → 2001:db8::10
-```
+
 
 O `::` só pode ser usado **uma única vez** no endereço
 — caso contrário seria impossível saber quantos blocos
@@ -110,7 +104,6 @@ onde está o `::`.
 
 Exemplo:
 
-```text
 2001:db8::10
 
 Hextetos visíveis: 2001, db8, 10 = 3 hextetos
@@ -118,4 +111,3 @@ Faltam: 8 - 3 = 5 hextetos de zeros
 
 Expandido:
 2001:0db8:0000:0000:0000:0000:0000:0010
-```

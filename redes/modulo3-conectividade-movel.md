@@ -10,9 +10,8 @@ e rádio. Cada função usa um tipo diferente de rede.
 
 Usa a infraestrutura que já vimos:
 
-```text
 Celular → Antena → ISP → Internet
-```
+
 
 Depende do plano de dados contratado. Usada para:
 - Navegar
@@ -25,9 +24,8 @@ Depende do plano de dados contratado. Usada para:
 Quando chegamos em casa, o celular troca automaticamente
 para o Wi-Fi e para de usar o plano de dados.
 
-```text
 Celular → Wi-Fi → Roteador → ISP → Internet
-```
+
 
 É basicamente a mesma internet — só muda o caminho até chegar nela.
 

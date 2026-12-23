@@ -8,15 +8,13 @@ da comunicação.
 
 Visão simplificada:
 
-```text
 Dados da aplicação → TCP → IP → Ethernet → bits
-```
+
 
 Exemplo real ao acessar um site:
 
-```text
 HTTP → TCP → IP → Ethernet → cabo/Wi-Fi
-```
+
 
 ## Ethernet e a NIC
 
@@ -27,10 +25,9 @@ como a ponte entre os dados e a rede física.
 
 Um notebook pode ter mais de uma NIC:
 
-```text
 NIC Wi-Fi → MAC: AA:BB:CC:11:22:33
 NIC Ethernet → MAC: DD:EE:FF:44:55:66
-```
+
 
 O endereço **MAC pertence à interface de rede**, não ao
 computador como um todo.
@@ -45,12 +42,11 @@ e uma verificação de erro.
 Estrutura de encapsulamento (Ethernet por fora, IP dentro,
 TCP dentro do IP, dados da aplicação no centro):
 
-```text
 Ethernet
-  → IP
-    → TCP
-      → Dados da aplicação
-```
+→ IP
+→ TCP
+→ Dados da aplicação
+
 
 ## Preamble e Start Frame Delimiter (SFD)
 
@@ -61,10 +57,9 @@ rádio precisando estar sincronizadas para se entender.
 **SFD (Start Frame Delimiter)** — indica onde o quadro
 realmente começa, depois da sincronização do Preamble.
 
-```text
 Preamble → sincronização
 SFD → agora começa o frame de verdade
-```
+
 
 ## Destination MAC e Source MAC
 
@@ -73,9 +68,8 @@ receber aquele quadro dentro da rede local.
 
 Exemplo com dois notebooks conectados no mesmo switch:
 
-```text
 Notebook A (MAC: AA:AA:AA) ←→ Switch ←→ Notebook B (MAC: BB:BB:BB)
-```
+
 
 Se o quadro tem `Destination: BB:BB:BB`, o switch usa esse
 endereço para decidir por qual porta encaminhar o quadro.
@@ -83,10 +77,9 @@ endereço para decidir por qual porta encaminhar o quadro.
 **Source MAC** — indica de qual interface o quadro se
 originou.
 
-```text
 Source MAC: AA:AA:AA
 Destination MAC: BB:BB:BB
-```
+
 
 É basicamente "de quem → para quem" dentro do contexto
 da Ethernet.
@@ -100,12 +93,11 @@ Isso é essencial entender:
 - **MAC** está relacionado só à comunicação dentro da rede
   local — muda a cada trecho do caminho
 
-```text
 Notebook → Roteador → ISP → ...
 
 O IP de origem/destino continua o mesmo (lógico)
 O MAC muda a cada trecho (físico/local)
-```
+
 
 No trecho Notebook → Roteador, o quadro Ethernet tem um
 par de MACs. Depois que o roteador encaminha para outra
@@ -134,10 +126,9 @@ erro. O dispositivo receptor confere se o quadro chegou
 corretamente; se a verificação não bater, significa que
 houve corrupção durante a transmissão.
 
-```text
 Envia → [Quadro] → cabo → interferência/problema →
 FCS detecta se chegou corrompido ou não
-```
+
 
 ## A camada de acesso e a tabela MAC
 
@@ -157,10 +148,11 @@ está interessado no IP, só no MAC de destino do quadro.
 
 O switch observa o **MAC de origem** de cada quadro que
 recebe e registra por qual porta aquele MAC chegou:
+Tabela MAC
+MAC Porta
 
-| MAC | Porta |
-|-----|-------|
-| AA-AA | Fa01 |
+AA-AA Fa01
+
 
 Isso é chamado de **MAC Address Learning** — o switch
 aprende observando a origem, não o destino.
@@ -175,31 +167,32 @@ onde recebeu — isso é o **Unknown Unicast Flooding**.
 Cada dispositivo que recebe o quadro verifica se o MAC
 de destino bate com o seu próprio:
 
-```text
 Quadro chega em H2 (MAC: BB-BB) → destino é DD-DD → descarta
 Quadro chega em H3 (MAC: CC-CC) → destino é DD-DD → descarta
 Quadro chega em H4 (MAC: DD-DD) → destino é DD-DD → aceita
-```
+
 
 Com a resposta de H4, o switch aprende o novo registro:
+Tabela MAC
+MAC Porta
 
-| MAC | Porta |
-|-----|-------|
-| AA-AA | Fa01 |
-| DD-DD | Fa04 |
+AA-AA Fa01
+DD-DD Fa04
+
 
 Da próxima vez que precisar mandar de AA-AA para DD-DD,
 o switch já sabe exatamente para qual porta encaminhar —
 sem precisar mandar para todas de novo.
 
 ## A tabela MAC como um mapa
+Tabela MAC
+MAC Porta
 
-| MAC | Porta |
-|-----|-------|
-| AA-AA | Fa01 |
-| BB-BB | Fa02 |
-| CC-CC | Fa03 |
-| DD-DD | Fa04 |
+AA-AA Fa01
+BB-BB Fa02
+CC-CC Fa03
+DD-DD Fa04
+
 
 Com essa tabela montada, o switch toma decisões rápidas
 sobre para onde encaminhar cada quadro.
@@ -212,7 +205,5 @@ resetados, obrigando o switch a reaprender.
 
 ## Resumo — onde cada coisa vive
 
-```text
 MAC de origem/destino → dentro do quadro
-Tabela MAC            → dentro do switch
-```
+Tabela MAC → dentro do switch

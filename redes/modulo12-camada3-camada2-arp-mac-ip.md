@@ -2,10 +2,9 @@
 
 ## O papel de cada camada
 
-```text
 Camada 3 — IP → para onde o pacote vai ir
 Camada 2 — MAC → para quem vai entregar naquele trecho
-```
+
 
 ## Comunicação local — destino na mesma rede
 
@@ -15,11 +14,10 @@ rede.
 
 Exemplo:
 
-```text
 IP origem: 192.168.10.10
 IP destino: 192.168.10.11
 Máscara: 255.255.255.0
-```
+
 
 Resultado: ambos pertencem à mesma rede — o roteador
 não é necessário.
@@ -30,18 +28,16 @@ com seu MAC `55:55:55`.
 
 O quadro fica:
 
-```text
 IP origem: 192.168.10.10
 IP destino: 192.168.10.11
 MAC origem: aa:aa:aa
 MAC destino: 55:55:55
-```
+
 
 **Quando o destino está na mesma rede:**
 
-```text
 MAC destino = MAC do dispositivo final
-```
+
 
 ## Comunicação remota — destino em outra rede
 
@@ -56,22 +52,20 @@ seu MAC `bb:bb:bb`.
 
 O quadro fica:
 
-```text
 Camada IP:
-  IP origem:   192.168.10.10
-  IP destino:  10.1.1.10      ← destino final, não muda
+IP origem: 192.168.10.10
+IP destino: 10.1.1.10 ← destino final, não muda
 
 Camada MAC:
-  MAC origem:  aa:aa:aa
-  MAC destino: bb:bb:bb       ← MAC do gateway local
-```
+MAC origem: aa:aa:aa
+MAC destino: bb:bb:bb ← MAC do gateway local
+
 
 **Quando o destino está fora da LAN:**
 
-```text
 IP destino = dispositivo final remoto (não muda)
 MAC destino = gateway local (muda a cada salto)
-```
+
 
 ## O que o roteador faz no caminho
 
@@ -83,28 +77,25 @@ cabeçalho Ethernet (os MACs) e olha somente para o
 IP destino. Ao identificar para onde precisa enviar,
 cria um novo quadro com os MACs do próximo trecho:
 
-```text
 Interface roteador 1 → MAC origem: cc:cc:cc
 Interface roteador 2 → MAC destino: dd:dd:dd
-```
+
 
 O IP continua o mesmo:
 
-```text
 Origem: 192.168.10.10
 Destino: 10.1.1.10
-```
+
 
 ## Resumo — o que muda e o que não muda
 
 O IP quase nunca muda ao longo do caminho. O MAC
 muda a cada salto:
 
-```text
 PC → R1: aa → bb
 R1 → R2: cc → dd
 R2 → PC2: ee → 55
-```
+
 
 ## Broadcast Ethernet
 

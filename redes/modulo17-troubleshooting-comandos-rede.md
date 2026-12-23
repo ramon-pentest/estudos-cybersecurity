@@ -17,19 +17,17 @@ desses pontos.
 
 Mostra como o PC está configurado:
 
-```text
-ipconfig      → IPv4, máscara de sub-rede, gateway padrão
+ipconfig → IPv4, máscara de sub-rede, gateway padrão
 ipconfig /all → muito mais detalhes: MAC, IPv4, IPv6,
-                servidor DHCP, servidores DNS,
-                informações da concessão DHCP
-```
+servidor DHCP, servidores DNS,
+informações da concessão DHCP
+
 
 Outros usos:
 
-```text
 ipconfig /release → libera a configuração DHCP atual
 ipconfig /renew → solicita uma nova configuração ao DHCP
-```
+
 
 ## Ping
 
@@ -42,19 +40,18 @@ o DNS descobre o IP antes de fazer o ping.
 
 ### Como interpretar os resultados
 
-```text
 Ping no gateway falha
-  → problema na rede local ou na configuração do próprio host
+→ problema na rede local ou na configuração do próprio host
 
 Ping no gateway funciona, mas ping no destino externo falha
-  → problema mais adiante no caminho (fora da rede local)
+→ problema mais adiante no caminho (fora da rede local)
 
 Ping no nome do destino falha
-  → grande probabilidade de ser problema de DNS
+→ grande probabilidade de ser problema de DNS
 
 Ping funciona, mas o serviço (HTTP/HTTPS) não
-  → a rede está ok, mas o servidor pode estar parado
-```
+→ a rede está ok, mas o servidor pode estar parado
+
 
 **Atenção:** nem sempre ping falhando significa rede
 quebrada — firewalls frequentemente bloqueiam ICMP.
@@ -63,31 +60,30 @@ aceitando HTTP/HTTPS, mas bloqueando ping.
 
 ### Variações do comando
 
-```text
-ping -t 10.10.10.1      → pinga continuamente até interromper,
-                          útil para observar quedas intermitentes
-ping -n 10 10.10.10.1   → envia 10 requisições em vez do padrão (4)
+ping -t 10.10.10.1 → pinga continuamente até interromper
+útil para observar quedas intermitentes
+
+ping -n 10 10.10.10.1 → envia 10 requisições em vez do padrão (4)
+
 ping -l 1000 10.10.10.1 → envia pacote com tamanho específico de dados
-```
+
 
 ## Netstat
 
 Mostra com quem o PC está conectado — as conexões
 TCP ativas:
 
-```text
-Proto  Local Address         Foreign Address
-TCP    192.168.1.124:3158    207.138.126.152:http
-```
+Proto Local Address Foreign Address
+TCP 192.168.1.124:3158 207.138.126.152:http
+
 
 - **Local Address** → IP do PC local + porta local
 - **Foreign Address** → IP remoto + porta remota
 - **Established** → conexão ativa
 
-```text
 netstat -n → mostra números de porta em vez dos nomes
-             (ex: 80 em vez de "http")
-```
+(ex: 80 em vez de "http")
+
 
 ## Tracert (traceroute)
 
@@ -95,9 +91,8 @@ Mostra quais roteadores o tráfego está passando
 no caminho até o destino — útil para identificar
 onde exatamente o pacote está parando.
 
-```text
 tracert 8.8.8.8
-```
+
 
 Cada linha representa um salto (hop) — um roteador
 pelo qual o pacote passou. Se travar num salto
@@ -108,9 +103,8 @@ ponto do caminho.
 
 Confere se o DNS consegue resolver um nome:
 
-```text
 nslookup www.google.com
-```
+
 
 Retorna o IP associado ao nome consultado. Útil
 para confirmar se o problema de acesso é de DNS
