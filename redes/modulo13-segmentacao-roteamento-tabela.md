@@ -26,8 +26,9 @@ em redes menores e independentes.
 Quando o roteador é inserido, cada interface dele
 se conecta a uma rede diferente:
 
+```text
 Rede A → interface | Roteador | interface ← Rede B
-
+```
 
 Com isso o roteador separa duas coisas:
 - Redes IP
@@ -40,12 +41,13 @@ Domínio de broadcast é a área que ouve um broadcast.
 Sem roteador, todos os dispositivos estão no mesmo
 domínio:
 
+```text
 PC1 ─┐
 PC2 ─┤
 PC3 ─┼── Switch
 PC4 ─┤
 PC5 ─┘
-
+```
 
 Um broadcast se propaga pelo switch para todos.
 
@@ -53,10 +55,11 @@ Com o roteador no meio, ficamos com dois domínios
 separados — o broadcast de um lado não atravessa
 para o outro:
 
-PC1 ─┐ ┌─ PC4
-PC2 ─┼── Switch ── Roteador ──┤
-PC3 ─┘ └─ PC5
-
+```text
+PC1 ─┐                           ┌─ PC4
+PC2 ─┼── Switch ── Roteador ─────┤
+PC3 ─┘                           └─ PC5
+```
 
 ## Roteamento
 
@@ -121,5 +124,7 @@ descobrir o MAC do gateway, o host usa ARP.
 - Consulta a tabela de roteamento pelo IP de destino
 - Escolhe a interface de saída correta
 
-IP destino = destino final (não muda)
+```text
+IP destino  = destino final (não muda)
 MAC destino = próximo dispositivo no enlace atual (muda a cada salto)
+```

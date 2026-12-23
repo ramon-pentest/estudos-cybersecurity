@@ -11,10 +11,11 @@ participar da rede de forma **manual (estático)** ou
 As informações são configuradas manualmente no
 dispositivo e ficam fixas:
 
+```text
 IP: 192.168.1.10
 Máscara: 255.255.255.0
 Gateway: 192.168.1.1
-
+```
 
 O dispositivo sempre será encontrado no mesmo endereço.
 O problema é que se o endereço mudar repentinamente
@@ -60,21 +61,23 @@ O DHCP não precisa estar num servidor físico dedicado:
 O DHCP possui um **pool de endereços** — uma tabela
 de IPs disponíveis para distribuir:
 
+```text
 Pool DHCP:
 192.168.1.100
 192.168.1.101
 192.168.1.102
 192.168.1.103
 ...
-
+```
 
 ## O processo DORA
 
 O processo de obtenção de IP via DHCP segue quatro
 etapas:
 
+```text
 Discover → Offer → Request → ACK
-
+```
 
 ### 1. Discover
 
@@ -94,10 +97,11 @@ quem tem a função DHCP responde.
 O servidor DHCP olha o pool de endereços disponíveis
 e oferece uma configuração ao PC:
 
+```text
 IP: 192.168.1.100
 Máscara: 255.255.255.0
 Gateway: 192.168.1.1
-
+```
 
 ### 3. Request
 

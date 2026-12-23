@@ -28,17 +28,21 @@ a sessão**. Um atacante pode até capturar os pacotes,
 mas o conteúdo está protegido — ele não consegue
 ler o que está sendo transmitido.
 
+```text
 Meu PC: 192.168.1.10
 ↓ SSH (porta 22)
 Servidor: 192.168.1.50
-
+```
 
 ## E-mail — múltiplos protocolos
 
 O e-mail não usa um único protocolo. Quando uma
 mensagem é enviada, existem duas operações distintas:
-Enviar o e-mail → SMTP
+
+```text
+Enviar o e-mail     → SMTP
 Ler/baixar o e-mail → POP3 ou IMAP4
+```
 
 ### SMTP — Simple Mail Transfer Protocol | Porta 25
 
@@ -46,6 +50,7 @@ Usado para enviar e-mail — tanto do cliente para
 o servidor do provedor, quanto entre servidores
 de e-mail diferentes:
 
+```text
 VOCÊ
 ↓ SMTP
 Servidor de e-mail do seu provedor
@@ -53,7 +58,7 @@ Servidor de e-mail do seu provedor
 Servidor de e-mail do destinatário
 ↓ IMAP4 ou POP3
 DESTINATÁRIO
-
+```
 
 ### POP3 — Post Office Protocol v3 | Porta 110
 
@@ -70,10 +75,11 @@ ao POP3 é que o IMAP mantém as mensagens na caixa
 de correio do servidor, a menos que o usuário as
 exclua manualmente.
 
+```text
 SMTP → enviar e-mail | Porta 25
 POP3 → baixar e-mail | Porta 110
 IMAP4 → acessar e manter | Porta 143
-
+```
 
 Os servidores de e-mail funcionam como uma caixa
 postal intermediária — recebem, armazenam, encaminham
@@ -85,13 +91,15 @@ Em aplicações como WhatsApp, Microsoft Teams e
 Discord, ambos os clientes podem enviar e receber
 simultaneamente:
 
+```text
 Cliente + Servidor ←→ REDE ←→ Cliente + Servidor
-
+```
 
 Diferente da visão simples de:
 
+```text
 Cliente → Servidor
-
+```
 
 Em uma conversa em tempo real, ambos estão
 constantemente enviando e recebendo.
@@ -101,6 +109,7 @@ constantemente enviando e recebendo.
 A voz é transformada em dados digitais e transportada
 pela rede em pacotes IP:
 
+```text
 Sua voz
 ↓ sinal de áudio
 ↓ conversão para dados digitais
@@ -109,7 +118,7 @@ Sua voz
 ↓ pacotes IP
 ↓ conversão em áudio
 Voz do destinatário
-
+```
 
 Em vez de percorrer uma rede telefônica tradicional,
 a voz é transportada pela infraestrutura IP.

@@ -59,12 +59,14 @@ Wi-Fi e IEEE não são a mesma coisa:
   se aprovado, coloca o selo de Wi-Fi
 
 ## Gerações do Wi-Fi (do mais antigo ao mais novo)
-802.11b → versão antiga, mais lenta
-802.11g → melhor
-802.11n → mais rápida
+
+```text
+802.11b  → versão antiga, mais lenta
+802.11g  → melhor
+802.11n  → mais rápida
 802.11ac → melhor ainda
 802.11ax → Wi-Fi 6, muito melhor
-
+```
 
 ## Redes com fio vs sem fio
 
@@ -92,16 +94,18 @@ que define como a comunicação acontece usando aquele cabo.
 automaticamente na lista de redes disponíveis, sem
 precisar digitar manualmente.
 
-**Criptografia** embaralha a senha para que, se alguém
-interceptar a conexão, não consiga entender o conteúdo.
+**Criptografia** embaralha os dados transmitidos para que,
+se alguém interceptar a conexão, não consiga entender o
+conteúdo.
 
 ## Tipos de criptografia Wi-Fi (do mais fraco ao mais forte)
 
+```text
 WEP → antiga, fácil de burlar
 WPA → melhor
 WPA2 → muito bom
 WPA3 → melhor ainda
-
+```
 
 ## Modo da rede e compatibilidade
 
